@@ -147,6 +147,84 @@ p{margin:0 0 12px}
 .witem .ans .x{color:var(--bad);font-weight:700}
 .witem .ans .v{color:var(--ok);font-weight:700}
 .witem .why{color:var(--muted);font-size:14.5px;margin:8px 0 0}
+/* hình minh họa trong câu hỏi */
+.fig{margin:0 0 20px;background:var(--opt);border:1px solid var(--line);border-radius:16px;padding:16px 14px 12px}
+.fig figcaption{margin-top:12px;font-size:13.5px;color:var(--muted);text-align:center;font-style:italic}
+.fig .plab{display:inline-grid;place-items:center;min-width:26px;height:26px;padding:0 4px;border-radius:999px;background:var(--ink);color:var(--card);font-weight:800;font-size:14px}
+/* mặt sau thân máy */
+.pc{background:linear-gradient(160deg,#3d4854,#232c36);border-radius:14px;padding:18px 16px;display:flex;gap:18px;color:#e8eef3;box-shadow:inset 0 0 0 2px rgba(255,255,255,.08)}
+.pc .audio{display:flex;flex-direction:column;gap:14px;justify-content:space-between;flex:none}
+.jack{display:flex;align-items:center;gap:7px}
+.jack .hole{width:38px;height:38px;border-radius:50%;background:#11161c;box-shadow:inset 0 0 0 3px #0a0d11,inset 0 2px 6px #000;display:grid;place-items:center;font-size:16px;flex:none}
+.jack .plab{background:#e8eef3;color:#14232e}
+.pc .right{flex:1;display:flex;flex-direction:column;justify-content:space-between;gap:16px;min-width:0}
+.port{display:flex;flex-direction:column;align-items:center;gap:7px}
+.pc .plab{background:#e8eef3;color:#14232e}
+.vgarow{display:flex;justify-content:flex-start}
+.vga{width:min(190px,100%);height:64px;background:#2456c8;clip-path:polygon(7% 0,93% 0,100% 100%,0 100%);display:flex;flex-direction:column;justify-content:center;gap:7px;padding:0 22px}
+.vga .dots{display:flex;justify-content:space-between}
+.vga .dots i{width:9px;height:9px;border-radius:50%;background:#0b1530;box-shadow:inset 0 0 0 2px #7d9be8}
+.vga .dots.mid{padding:0 12px}
+.pc .bottom{display:flex;gap:12px;align-items:flex-end;justify-content:space-between}
+.eth{width:64px;height:70px;background:#151b22;border:3px solid #8b98a5;border-radius:5px;position:relative}
+.eth:before{content:"";position:absolute;left:7px;right:7px;top:6px;height:16px;background:repeating-linear-gradient(90deg,#e8b73a 0 4px,transparent 4px 7px)}
+.eth:after{content:"";position:absolute;left:14px;right:14px;bottom:0;height:12px;background:#3d4854;border-radius:3px 3px 0 0}
+.usbs{display:flex;flex-direction:column;gap:7px}
+.usb{width:70px;height:30px;background:#151b22;border:3px solid #aab6c1;border-radius:4px;padding:3px}
+.usb i{display:block;height:11px;background:#2456c8;border-radius:2px}
+.power{width:72px;height:62px;background:#10151b;border:3px solid #55636f;border-radius:9px;position:relative}
+.power i{position:absolute;width:8px;height:20px;background:#c7d1da;border-radius:3px;top:12px}
+.power i:nth-child(1){left:14px}.power i:nth-child(2){right:14px}
+.power i:nth-child(3){left:50%;transform:translateX(-50%);top:30px;height:16px}
+.cables{display:grid;grid-template-columns:1fr 1fr;gap:7px 16px;margin-top:14px;font-size:15px}
+.cables span{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:7px 11px}
+.cables b{color:var(--teal-dark)}
+@media(max-width:430px){.cables{grid-template-columns:1fr}.pc{gap:12px;padding:14px 10px}.eth{width:56px}.usb{width:60px}.power{width:62px}}
+/* bảng tính */
+.sheet{background:var(--card);border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.fbar{display:flex;gap:8px;align-items:flex-end;padding:10px 10px 12px;border-bottom:1px solid var(--line)}
+.fbar .fld{display:flex;flex-direction:column;gap:4px}
+.fbar .fld.grow{flex:1}
+.fbar label{font-size:12.5px;font-weight:700;color:var(--teal-dark);white-space:nowrap}
+.fbar .box{border:1.5px solid var(--line);border-radius:7px;height:36px;display:flex;align-items:center;padding:0 10px;font-weight:700;font-size:15px;background:var(--opt)}
+.fbar .fx{font-style:italic;font-weight:800;color:var(--muted);padding-bottom:7px}
+.grid{display:grid;grid-template-columns:30px repeat(6,1fr);font-size:13.5px}
+.grid div{min-height:24px;display:grid;place-items:center;border-right:1px solid var(--line);border-bottom:1px solid var(--line);position:relative}
+.grid .hd{background:var(--teal-soft);color:var(--teal-dark);font-weight:800}
+.grid .region{background:rgba(36,86,200,.14)}
+.grid .sel{box-shadow:inset 0 0 0 3px var(--teal);font-weight:800;color:var(--teal-dark);background:var(--card);z-index:1}
+.grid .rname{font-size:11.5px;font-weight:800;color:#2456c8}
+@media(prefers-color-scheme:dark){.grid .rname{color:#8fb0f2}}
+.tabs{display:flex;gap:6px;padding:8px 10px 0}
+.tabs span{padding:7px 16px;border:1px solid var(--line);border-bottom:0;border-radius:9px 9px 0 0;font-size:14px;font-weight:600;color:var(--muted)}
+.tabs span.on{background:var(--teal-soft);color:var(--teal-dark);font-weight:800;box-shadow:inset 0 3px 0 var(--teal)}
+.legend{display:grid;grid-template-columns:1fr 1fr;gap:6px 16px;margin-top:12px;font-size:14px;color:var(--muted)}
+.legend b{color:var(--ink)}
+.legend .sw{display:inline-block;width:13px;height:13px;border-radius:4px;margin-right:7px;vertical-align:-1px}
+@media(max-width:430px){.legend{grid-template-columns:1fr}}
+/* thanh định dạng */
+.toolbar{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 12px 6px;display:flex;flex-wrap:wrap;gap:8px 20px}
+.tgroup{display:flex;flex-direction:column;gap:6px;padding-bottom:8px}
+.tgroup .row{display:flex;gap:6px;align-items:center}
+.tgroup small{font-size:12.5px;font-weight:700;color:var(--teal-dark)}
+.tbtn{min-width:38px;height:38px;padding:0 9px;border:1.5px solid var(--line);border-radius:8px;background:var(--opt);display:inline-grid;place-items:center;font-size:16px}
+.tbtn.wide{font-size:14.5px;font-weight:600;gap:6px;display:inline-flex}
+.tbtn .car{color:var(--muted);font-size:11px}
+.tbtn .acol{font-weight:800;border-bottom:4px solid #d32f2f;line-height:1.05}
+.tbtn .fill{width:20px;height:16px;background:#f4c20d;border:1.5px solid #b96a08;border-radius:3px}
+.al{display:flex;flex-direction:column;gap:3px;width:20px}
+.al i{height:2.5px;background:var(--muted);border-radius:2px}
+.al.l i:nth-child(2){width:65%}.al.l i:nth-child(4){width:80%}
+.al.c{align-items:center}.al.c i{width:100%}.al.c i:nth-child(2){width:60%}.al.c i:nth-child(4){width:75%}
+.al.r{align-items:flex-end}.al.r i{width:100%}.al.r i:nth-child(2){width:65%}.al.r i:nth-child(4){width:80%}
+.va{width:22px;height:22px;border:1.5px solid var(--line);border-radius:4px;display:flex;flex-direction:column;padding:2px}
+.va i{height:3px;background:var(--teal);border-radius:2px}
+.va.t{justify-content:flex-start}.va.m{justify-content:center}.va.b{justify-content:flex-end}
+/* bảng phép toán */
+.ops{width:100%;border-collapse:collapse;background:var(--card);border-radius:12px;overflow:hidden;font-size:16.5px}
+.ops th{background:var(--teal-soft);color:var(--teal-dark);text-align:left;padding:11px 18px;font-size:14.5px}
+.ops td{padding:10px 18px;border-top:1px solid var(--line)}
+.ops td:first-child{font-size:24px;font-weight:800;color:var(--teal-dark);width:90px;font-family:ui-monospace,Menlo,Consolas,monospace}
 [hidden]{display:none!important}
 @media (prefers-reduced-motion: reduce){.bar i{transition:none}}
 </style>
@@ -168,6 +246,123 @@ function el(tag, cls, text){
 function groupOf(id){ return DATA.groups.filter(function(g){return g.id===id;})[0]; }
 function qsOf(id){ return DATA.questions.filter(function(q){return q.g===id;}); }
 function scrollTop(){ window.scrollTo(0,0); }
+
+/* ---------- Hình minh họa (vẽ trong trang, không đánh dấu đáp án) ---------- */
+function svgIcon(paths){
+  return '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#e8eef3" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+paths+'</svg>';
+}
+var ICO = {
+  speaker: svgIcon('<path d="M11 5 6 9H3v6h3l5 4z" fill="#e8eef3"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M18.5 5.5a9 9 0 0 1 0 13"/>'),
+  phones: svgIcon('<path d="M4 15v-2a8 8 0 0 1 16 0v2"/><rect x="2.5" y="14" width="4.5" height="7" rx="2" fill="#e8eef3"/><rect x="17" y="14" width="4.5" height="7" rx="2" fill="#e8eef3"/>'),
+  mic: svgIcon('<rect x="9" y="2.5" width="6" height="11" rx="3" fill="#e8eef3"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0"/><path d="M12 17.5V21"/>')
+};
+
+function figPC(){
+  var dots = function(mid){
+    return '<div class="dots'+(mid?' mid':'')+'"><i></i><i></i><i></i><i></i><i></i></div>';
+  };
+  var jack = function(n,color,icon){
+    return '<div class="jack"><span class="hole" style="border:4px solid '+color+'">'+(icon||'')+'</span><span class="plab">('+n+')</span></div>';
+  };
+  return '<div class="pc" role="img" aria-label="Sơ đồ mặt sau thân máy: bốn cổng tròn bên trái là 2, 1, 4, 5; cổng màn hình 3 ở hàng trên; hàng dưới có cổng mạng 6, hai cổng USB 7 và cổng nguồn 8">'
+    + '<div class="audio">'
+    +   jack(2,'#7d8894',ICO.speaker)
+    +   jack(1,'#3b74e8','')
+    +   jack(4,'#35b65f',ICO.phones)
+    +   jack(5,'#d05fae',ICO.mic)
+    + '</div>'
+    + '<div class="right">'
+    +   '<div class="vgarow"><div class="port"><div class="vga">'+dots(0)+dots(1)+dots(0)+'</div><span class="plab">(3)</span></div></div>'
+    +   '<div class="bottom">'
+    +     '<div class="port"><div class="eth"></div><span class="plab">(6)</span></div>'
+    +     '<div class="port"><div class="usbs"><div class="usb"><i></i></div><div class="usb"><i></i></div></div><span class="plab">(7)</span></div>'
+    +     '<div class="port"><div class="power"><i></i><i></i><i></i></div><span class="plab">(8)</span></div>'
+    +   '</div>'
+    + '</div></div>'
+    + '<div class="cables">'
+    +   '<span><b>a)</b> bàn phím → (7)</span><span><b>b)</b> dây mạng → (6)</span>'
+    +   '<span><b>c)</b> chuột → (7)</span><span><b>d)</b> dây màn hình → (3)</span>'
+    +   '<span><b>e)</b> tai nghe → (4)</span><span><b>f)</b> dây nguồn → (8)</span>'
+    + '</div>'
+    + '<figcaption>Hình 1.5. Cổng kết nối của máy tính và các đầu nối thiết bị (SGK trang 8)</figcaption>';
+}
+
+function figSheet(){
+  var cols = ['A','B','C','D','E','F'], h = '';
+  h += '<div class="hd"></div>';
+  cols.forEach(function(c){ h += '<div class="hd">'+c+'</div>'; });
+  for (var r = 1; r <= 11; r++){
+    h += '<div class="hd">'+r+'</div>';
+    cols.forEach(function(c,ci){
+      var addr = c+r, cls = '', txt = '';
+      if (ci >= 1 && ci <= 4 && r >= 4) cls = 'region';
+      if (addr === 'B3'){ cls = 'sel'; txt = 'B3'; }
+      if (addr === 'B4' || addr === 'E11') txt = '<span class="rname">'+addr+'</span>';
+      h += '<div class="'+cls+'">'+txt+'</div>';
+    });
+  }
+  return '<div class="sheet" role="img" aria-label="Giao diện bảng tính: hộp địa chỉ hiện B3, vùng nhập dữ liệu, hàng tên cột A đến F, cột tên hàng 1 đến 11, ô B3 đang được chọn, vùng B4 đến E11 được tô màu, thẻ Sheet1 và Sheet2 ở dưới">'
+    + '<div class="fbar">'
+    +   '<div class="fld"><label>Hộp địa chỉ</label><div class="box">B3</div></div>'
+    +   '<span class="fx">fx</span>'
+    +   '<div class="fld grow"><label>Vùng nhập dữ liệu</label><div class="box"></div></div>'
+    + '</div>'
+    + '<div class="grid">'+h+'</div>'
+    + '<div class="tabs"><span class="on">Sheet1</span><span>Sheet2</span><span>＋</span></div>'
+    + '</div>'
+    + '<div class="legend">'
+    +   '<span><i class="sw" style="background:var(--teal-soft);border:1px solid var(--line)"></i><b>Hàng tên cột</b> A, B, C,... · <b>cột tên hàng</b> 1, 2, 3,...</span>'
+    +   '<span><i class="sw" style="background:var(--card);box-shadow:inset 0 0 0 3px var(--teal)"></i><b>Ô hiện thời</b> B3 đang được chọn</span>'
+    +   '<span><i class="sw" style="background:rgba(36,86,200,.25)"></i><b>Vùng</b> B4:E11 được tô màu</span>'
+    +   '<span><i class="sw" style="background:var(--teal)"></i><b>Thẻ trang tính</b> Sheet1, Sheet2 ở phía dưới</span>'
+    + '</div>'
+    + '<figcaption>Hình 6.1. Giao diện phần mềm bảng tính</figcaption>';
+}
+
+function figToolbar(){
+  var lines = '<i></i><i></i><i></i><i></i>';
+  var group = function(label, inner){
+    return '<div class="tgroup"><div class="row">'+inner+'</div><small>'+label+'</small></div>';
+  };
+  return '<div class="toolbar" role="img" aria-label="Thanh công cụ định dạng: phông chữ, cỡ chữ, kiểu chữ đậm nghiêng gạch chân, màu chữ, màu nền ô, căn ngang trái giữa phải, căn dọc trên giữa dưới">'
+    + group('Phông chữ · cỡ chữ',
+        '<span class="tbtn wide">Calibri <span class="car">▾</span></span><span class="tbtn wide">11 <span class="car">▾</span></span>')
+    + group('Kiểu chữ: đậm · nghiêng · gạch chân',
+        '<span class="tbtn"><b>B</b></span><span class="tbtn"><i>I</i></span><span class="tbtn"><u>U</u></span>')
+    + group('Màu chữ · màu nền ô',
+        '<span class="tbtn"><span class="acol">A</span></span><span class="tbtn"><span class="fill"></span></span>')
+    + group('Căn ngang: trái · giữa · phải',
+        '<span class="tbtn"><span class="al l">'+lines+'</span></span>'
+        +'<span class="tbtn"><span class="al c">'+lines+'</span></span>'
+        +'<span class="tbtn"><span class="al r">'+lines+'</span></span>')
+    + group('Căn dọc: trên · giữa · dưới',
+        '<span class="tbtn"><span class="va t"><i></i></span></span>'
+        +'<span class="tbtn"><span class="va m"><i></i></span></span>'
+        +'<span class="tbtn"><span class="va b"><i></i></span></span>')
+    + '</div>'
+    + '<figcaption>Các lệnh định dạng dữ liệu trong ô (Hình 6.6, SGK trang 32)</figcaption>';
+}
+
+function figOps(){
+  var rows = [['+','Cộng'],['−','Trừ'],['*','Nhân'],['/','Chia'],['^','Luỹ thừa']];
+  return '<table class="ops"><thead><tr><th>Kí hiệu</th><th>Phép toán</th></tr></thead><tbody>'
+    + rows.map(function(r){ return '<tr><td>'+r[0]+'</td><td>'+r[1]+'</td></tr>'; }).join('')
+    + '</tbody></table>'
+    + '<figcaption>Bảng 7.1. Kí hiệu các phép toán trong bảng tính (SGK trang 35)</figcaption>';
+}
+
+function figureFor(n){
+  var html = null;
+  if (n >= 6 && n <= 8) html = figPC();
+  else if (n >= 33 && n <= 38) html = figSheet();
+  else if (n === 39 || n === 40) html = figToolbar();
+  else if (n === 41 || n === 42) html = figOps();
+  if (!html) return null;
+  var f = el("figure","fig");
+  f.style.marginLeft = "0"; f.style.marginRight = "0";
+  f.innerHTML = html;
+  return f;
+}
 
 /* ---------- Màn hình đầu ---------- */
 function showHome(){
@@ -212,7 +407,7 @@ function showHome(){
   var ol = el("ol");
   ["Đọc kỹ câu hỏi rồi bấm vào một phương án A, B, C hoặc D.",
    "Đáp án đúng được tô xanh kèm giải thích ngắn — câu nào sai, em đọc giải thích trước khi qua câu mới.",
-   "Mỗi câu đều ghi rõ thuộc câu đề cương số mấy, để em mở SGK xem lại đúng chỗ.",
+   "Câu nào cần nhìn hình thì hình hiện ngay dưới câu hỏi; mỗi câu cũng ghi rõ thuộc câu đề cương số mấy, để em mở SGK xem lại đúng chỗ.",
    "Cuối lượt, bấm “Làm lại các câu sai” và luyện đến khi đúng hết thì thôi."].forEach(function(s){
     ol.appendChild(el("li",null,s));
   });
@@ -260,6 +455,7 @@ function showQuestion(){
   badges.appendChild(el("span","badge g",groupOf(q.g).name));
   card.appendChild(badges);
   card.appendChild(el("p","qtext",q.q));
+  var fig = figureFor(q.n); if (fig) card.appendChild(fig);
 
   var opts = el("div","opts"), buttons = [];
   q.opts.forEach(function(text,idx){
@@ -385,6 +581,7 @@ function showResult(){
       badges.appendChild(el("span","badge g",groupOf(a.q.g).name));
       item.appendChild(badges);
       item.appendChild(el("p","qt",a.q.q));
+      var wfig = figureFor(a.q.n); if (wfig) item.appendChild(wfig);
       var p1 = el("p","ans");
       p1.appendChild(el("span","x","Em chọn "+LETTERS[a.picked]+": "));
       p1.appendChild(document.createTextNode(a.q.opts[a.picked]));
