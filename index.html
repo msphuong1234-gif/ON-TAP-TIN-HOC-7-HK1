@@ -1,0 +1,407 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>50 câu trắc nghiệm Tin học 7</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  color-scheme: light dark;
+  --bg:#e8eff5; --card:#ffffff; --ink:#14232e; --muted:#5a6d7a;
+  --line:#d3dfe8; --teal:#0e7c86; --teal-dark:#0a5c64; --teal-soft:#e0f0f1;
+  --amber:#b96a08; --amber-soft:#fdeeda;
+  --ok:#157a3d; --ok-soft:#e2f3e7; --ok-line:#7fc493;
+  --bad:#b3261e; --bad-soft:#fbe7e5; --bad-line:#e89a94;
+  --opt:#f4f8fb; --shadow:0 10px 30px rgba(20,45,66,.10);
+}
+@media (prefers-color-scheme: dark){
+  :root{
+    --bg:#0c151d; --card:#15222d; --ink:#e8f0f5; --muted:#9db0bd;
+    --line:#273a48; --teal:#35b6c2; --teal-dark:#7fd3db; --teal-soft:#123038;
+    --amber:#f0b26b; --amber-soft:#37280f;
+    --ok:#6fd08d; --ok-soft:#12301d; --ok-line:#2f6b43;
+    --bad:#f0958e; --bad-soft:#3a1714; --bad-line:#7c3a34;
+    --opt:#1a2a37; --shadow:0 10px 30px rgba(0,0,0,.35);
+  }
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);
+  font-family:"Be Vietnam Pro",system-ui,-apple-system,"Segoe UI",sans-serif;
+  font-size:17px;line-height:1.55}
+.wrap{max-width:760px;margin:0 auto;padding:22px 16px calc(40px + max(env(safe-area-inset-bottom,0px), var(--bottom-padding,0px)))}
+button{font:inherit;color:inherit;cursor:pointer}
+h1{font-size:clamp(26px,6vw,38px);line-height:1.18;margin:6px 0 10px;font-weight:800;letter-spacing:-.01em}
+h2{font-size:20px;margin:0 0 6px;font-weight:700}
+p{margin:0 0 12px}
+.lede{color:var(--muted);max-width:60ch}
+.eyebrow{display:inline-block;background:var(--amber-soft);color:var(--amber);
+  font-weight:700;font-size:13.5px;padding:5px 12px;border-radius:999px}
+.stats{display:flex;flex-wrap:wrap;gap:10px;margin:20px 0 26px}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:14px;
+  padding:10px 16px;min-width:104px;flex:1}
+.stat b{display:block;font-size:24px;line-height:1.1;color:var(--teal-dark)}
+.stat span{font-size:13.5px;color:var(--muted)}
+.primary{display:flex;align-items:center;justify-content:space-between;gap:14px;width:100%;
+  background:var(--teal);color:#fff;border:0;border-radius:18px;padding:20px 22px;
+  text-align:left;box-shadow:var(--shadow)}
+.primary:hover{filter:brightness(1.06)}
+.primary b{font-size:20px;display:block}
+.primary small{opacity:.88;font-size:14.5px}
+.primary .go{flex:none;width:44px;height:44px;border-radius:50%;background:rgba(255,255,255,.2);
+  display:grid;place-items:center;font-size:22px;font-weight:700}
+@media (prefers-color-scheme: dark){.primary{color:#06222a}.primary .go{background:rgba(0,0,0,.15)}}
+.pick{margin:28px 0 12px;font-weight:700;font-size:16px;color:var(--muted)}
+.groups{display:grid;gap:12px}
+.gcard{display:flex;gap:16px;align-items:flex-start;width:100%;text-align:left;
+  background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px}
+.gcard:hover{border-color:var(--teal)}
+.gnum{flex:none;width:42px;height:42px;border-radius:13px;background:var(--teal-soft);
+  color:var(--teal-dark);font-weight:800;font-size:19px;display:grid;place-items:center}
+.gcard h2{font-size:17.5px;margin:1px 0 3px}
+.gcard p{margin:0;color:var(--muted);font-size:14.5px}
+.gcard .meta{margin-top:8px;font-size:13.5px;font-weight:600;color:var(--teal-dark)}
+.howto{margin-top:26px;background:var(--card);border:1px solid var(--line);
+  border-radius:18px;padding:18px 20px}
+.howto h2{font-size:16.5px}
+.howto ol{margin:8px 0 0;padding-left:22px;color:var(--muted);font-size:15px}
+.howto li{margin:5px 0}
+
+/* quiz */
+.topbar{display:flex;align-items:center;gap:12px;margin-bottom:12px;flex-wrap:wrap}
+.quit{background:none;border:1px solid var(--line);border-radius:999px;
+  padding:7px 14px;font-size:14px;font-weight:600;color:var(--muted);min-height:38px}
+.qcount{font-weight:800;font-size:17px}
+.qcount span{color:var(--muted);font-weight:600}
+.score{margin-left:auto;display:flex;gap:8px}
+.chip{font-size:14px;font-weight:700;padding:6px 13px;border-radius:999px}
+.chip.ok{background:var(--ok-soft);color:var(--ok)}
+.chip.bad{background:var(--bad-soft);color:var(--bad)}
+.bar{height:10px;background:var(--line);border-radius:999px;overflow:hidden;margin-bottom:20px}
+.bar i{display:block;height:100%;background:var(--teal);border-radius:999px;
+  transition:width .35s ease}
+.qcard{background:var(--card);border:1px solid var(--line);border-radius:20px;
+  padding:22px 20px;box-shadow:var(--shadow)}
+.badges{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px}
+.badge{font-size:13px;font-weight:700;padding:5px 12px;border-radius:999px;
+  background:var(--amber-soft);color:var(--amber)}
+.badge.g{background:var(--teal-soft);color:var(--teal-dark)}
+.qtext{font-size:clamp(19px,4.6vw,23px);font-weight:700;line-height:1.4;margin:0 0 20px}
+.opts{display:grid;gap:11px}
+.opt{display:flex;gap:14px;align-items:center;width:100%;text-align:left;
+  background:var(--opt);border:2px solid var(--line);border-radius:15px;
+  padding:14px 16px;min-height:60px;font-size:16.5px;font-weight:500}
+.opt:not(:disabled):hover{border-color:var(--teal)}
+.opt .letter{flex:none;width:36px;height:36px;border-radius:50%;background:var(--card);
+  border:2px solid var(--line);display:grid;place-items:center;font-weight:800;font-size:15px}
+.opt .mark{margin-left:auto;flex:none;font-weight:800;font-size:19px}
+.opt.right{background:var(--ok-soft);border-color:var(--ok-line)}
+.opt.right .letter{background:var(--ok);border-color:var(--ok);color:#fff}
+.opt.right .mark{color:var(--ok)}
+.opt.wrong{background:var(--bad-soft);border-color:var(--bad-line)}
+.opt.wrong .letter{background:var(--bad);border-color:var(--bad);color:#fff}
+.opt.wrong .mark{color:var(--bad)}
+.opt.dim{opacity:.55}
+.opt:disabled{cursor:default;color:var(--ink)}
+.feedback{margin-top:18px;border-radius:15px;padding:16px 18px;font-size:15.5px}
+.feedback.ok{background:var(--ok-soft)}
+.feedback.bad{background:var(--bad-soft)}
+.feedback b.head{display:block;font-size:17px;margin-bottom:5px}
+.feedback.ok b.head{color:var(--ok)}
+.feedback.bad b.head{color:var(--bad)}
+.feedback p{margin:0}
+.nextrow{margin-top:20px;display:flex;justify-content:flex-end}
+.next{background:var(--teal);color:#fff;border:0;border-radius:14px;
+  padding:15px 30px;font-weight:700;font-size:17px;min-height:54px}
+.next:hover{filter:brightness(1.06)}
+@media (prefers-color-scheme: dark){.next{color:#06222a}}
+@media (max-width:520px){.next{width:100%}}
+
+/* results */
+.result{background:var(--card);border:1px solid var(--line);border-radius:20px;
+  padding:28px 22px;text-align:center;box-shadow:var(--shadow)}
+.big{font-size:clamp(44px,12vw,64px);font-weight:800;line-height:1;color:var(--teal-dark)}
+.big small{font-size:.45em;color:var(--muted);font-weight:600}
+.verdict{font-size:19px;font-weight:700;margin:12px 0 4px}
+.result .sub{color:var(--muted);margin:0}
+.bygroup{margin:24px 0 4px;text-align:left;display:grid;gap:14px}
+.grow .lab{display:flex;justify-content:space-between;gap:12px;font-size:15px;
+  font-weight:600;margin-bottom:6px}
+.grow .lab span{color:var(--muted);font-weight:700;flex:none}
+.grow .bar{margin:0;height:9px}
+.actions{display:grid;gap:11px;margin-top:22px}
+.act{border-radius:14px;padding:15px 20px;font-weight:700;font-size:16.5px;min-height:54px;
+  border:2px solid var(--line);background:var(--card)}
+.act.main{background:var(--teal);border-color:var(--teal);color:#fff}
+@media (prefers-color-scheme: dark){.act.main{color:#06222a}}
+.wronglist{margin-top:30px}
+.wronglist h2{font-size:18px;margin-bottom:14px}
+.witem{background:var(--card);border:1px solid var(--line);border-radius:16px;
+  padding:16px 18px;margin-bottom:11px}
+.witem .badges{margin-bottom:8px}
+.witem .qt{font-weight:700;margin:0 0 9px;font-size:16.5px}
+.witem .ans{font-size:15px;margin:0 0 4px}
+.witem .ans .x{color:var(--bad);font-weight:700}
+.witem .ans .v{color:var(--ok);font-weight:700}
+.witem .why{color:var(--muted);font-size:14.5px;margin:8px 0 0}
+[hidden]{display:none!important}
+@media (prefers-reduced-motion: reduce){.bar i{transition:none}}
+</style>
+</head>
+<body>
+<main class="wrap" id="app"></main>
+<script>
+var DATA = {"groups": [{"id": "g1", "name": "Thiết bị, phần mềm và dữ liệu", "range": [1, 9], "desc": "Thiết bị vào-ra, cổng kết nối, hệ điều hành, phần mở rộng tệp, mật khẩu mạnh"}, {"id": "g2", "name": "Internet và ứng xử trên mạng", "range": [10, 12], "desc": "Kênh trao đổi thông tin, mạng xã hội, phòng tránh nghiện Internet"}, {"id": "g3", "name": "Phần mềm bảng tính Excel", "range": [13, 21], "desc": "Giao diện, địa chỉ ô và vùng, định dạng, phép toán, hàm SUM, AVERAGE, MIN, MAX, COUNT"}], "questions": [{"n": 1, "dc": 1, "g": "g1", "q": "Thiết bị nào dưới đây là thiết bị vào?", "opts": ["Loa", "Máy in", "Màn hình", "Bàn phím"], "a": 3, "why": "Bàn phím dùng để đưa thông tin vào máy tính. Màn hình, máy in, loa là thiết bị ra — đưa thông tin từ máy tính ra ngoài (SGK trang 5–7)."}, {"n": 2, "dc": 1, "g": "g1", "q": "Nhóm nào dưới đây gồm toàn thiết bị ra?", "opts": ["Bàn phím, chuột, màn hình, loa", "Màn hình, máy in, loa, tai nghe", "Chuột, micro, webcam, máy quét", "Micro, tai nghe, máy quét, máy in"], "a": 1, "why": "Thiết bị ra gồm màn hình, máy in, loa, tai nghe. Bàn phím, chuột, micro, webcam, máy quét đều là thiết bị vào."}, {"n": 3, "dc": 1, "g": "g1", "q": "Thiết bị nào dưới đây được coi là thiết bị vào-ra?", "opts": ["Màn hình cảm ứng", "Chuột quang", "Bàn phím cơ", "Máy in laser"], "a": 0, "why": "Màn hình cảm ứng vừa hiển thị thông tin vừa nhận thao tác chạm của người dùng nên là thiết bị vào-ra. Thiết bị lưu trữ cũng được coi là thiết bị vào-ra."}, {"n": 4, "dc": 2, "g": "g1", "q": "Các thiết bị vào-ra được thiết kế đa dạng chủ yếu để làm gì?", "opts": ["Giúp các hãng bán được nhiều thiết bị hơn nữa", "Thay thế hoàn toàn cho bộ xử lí trung tâm của máy", "Đáp ứng nhu cầu khác nhau của người sử dụng", "Làm cho máy tính trông đẹp và hiện đại hơn nhiều"], "a": 2, "why": "Dòng chữ màu hồng SGK trang 6: thiết bị vào-ra được thiết kế đa dạng để đáp ứng nhu cầu khác nhau của người sử dụng."}, {"n": 5, "dc": 2, "g": "g1", "q": "Phát biểu nào dưới đây đúng về thiết bị vào-ra?", "opts": ["Mọi người dùng đều phải dùng đúng một kiểu bàn phím duy nhất mà thôi", "Cùng một loại thiết bị có thể có nhiều kiểu dáng, kích cỡ khác nhau", "Thiết bị càng to thì máy tính xử lí thông tin càng nhanh hơn nhiều", "Thiết bị vào-ra chỉ được thiết kế dành cho máy tính để bàn mà thôi"], "a": 1, "why": "Mỗi người dùng có nhu cầu khác nhau nên cùng một loại thiết bị, ví dụ bàn phím hay chuột, có nhiều kiểu dáng và kích cỡ để lựa chọn."}, {"n": 6, "dc": 3, "g": "g1", "q": "Trong Hình 1.5 (SGK trang 8), dây màn hình (d) được cắm vào cổng số mấy?", "opts": ["Cổng (8)", "Cổng (4)", "Cổng (7)", "Cổng (3)"], "a": 3, "why": "Theo Hình 1.5 trang 8: dây màn hình (d) cắm vào cổng (3), tai nghe (e) vào cổng (4), cổng (7) là USB, dây nguồn (f) vào cổng (8)."}, {"n": 7, "dc": 3, "g": "g1", "q": "Cổng (7) trong Hình 1.5 là cổng gì và cần lưu ý điều gì?", "opts": ["Cổng tai nghe; cắm nhầm sẽ không nghe thấy âm thanh phát ra loa", "Cổng USB; cắm nhầm đầu kết nối khác có thể chập điện, hỏng thiết bị", "Cổng nguồn; chỉ cắm khi đã kết nối xong mọi thiết bị khác rồi", "Cổng màn hình; cắm nhầm thì màn hình sẽ không hiển thị hình ảnh"], "a": 1, "why": "Cổng (7) là cổng USB. Sách lưu ý: cắm nhầm đầu kết nối khác vào cổng này có thể gây chập điện, làm hỏng thiết bị."}, {"n": 8, "dc": 3, "g": "g1", "q": "Khi kết nối các thiết bị với thân máy, việc nào nên làm sau cùng?", "opts": ["Cắm dây màn hình (d) vào cổng (3) trên thân máy", "Cắm các thiết bị USB vào cổng USB (7) trên máy", "Cắm tai nghe (e) vào cổng (4) trên thân máy tính", "Cắm dây nguồn (f) vào cổng (8) để cấp nguồn điện"], "a": 3, "why": "Cấp nguồn sau khi đã kết nối xong các thiết bị để đảm bảo an toàn điện. Nhớ thêm: tai nghe cắm nhầm sang cổng (5) sẽ không nghe thấy âm thanh."}, {"n": 9, "dc": 4, "g": "g1", "q": "Hệ điều hành là gì?", "opts": ["Phần mềm ứng dụng dùng để soạn thảo văn bản và làm trình chiếu", "Chương trình chỉ dùng để duyệt web và gửi thư điện tử mà thôi", "Phần mềm hệ thống quản lí, điều khiển hoạt động chung của máy tính", "Thiết bị phần cứng chứa bộ xử lí và bộ nhớ của máy tính"], "a": 2, "why": "Hệ điều hành là phần mềm hệ thống quản lí, điều khiển hoạt động chung của máy tính, quản lí dữ liệu, cung cấp môi trường tương tác và chạy phần mềm ứng dụng."}, {"n": 10, "dc": 4, "g": "g1", "q": "Nhóm nào dưới đây gồm toàn hệ điều hành dành cho máy tính?", "opts": ["Windows, Mac OS, Linux", "iOS, Linux, Android", "Android, iOS, Windows", "iOS, Android, Mac OS"], "a": 0, "why": "Windows, Mac OS, Linux là hệ điều hành cho máy tính. iOS và Android là hệ điều hành cho điện thoại, máy tính bảng."}, {"n": 11, "dc": 5, "g": "g1", "q": "Tệp văn bản Microsoft Word thường có phần mở rộng nào?", "opts": [".jpg, .png", ".ppt, .pptx", ".doc, .docx", ".htm, .html"], "a": 2, "why": "Word: .doc, .docx. PowerPoint là .ppt, .pptx; trang web là .htm, .html; hình ảnh là .jpg, .png, .bmp (bảng SGK trang 11)."}, {"n": 12, "dc": 5, "g": "g1", "q": "Tệp nào dưới đây là tệp hình ảnh?", "opts": ["trang-chu.html", "bai-tap.docx", "tro-choi.sb3", "anh-lop.jpg"], "a": 3, "why": "Tệp hình ảnh có phần mở rộng .jpg, .png hoặc .bmp. .docx là văn bản, .sb3 là Scratch, .html là trang web."}, {"n": 13, "dc": 5, "g": "g1", "q": "Phần mở rộng .sb, .sb2, .sb3 là của loại tệp nào?", "opts": ["Tệp ứng dụng", "Tệp Scratch", "Tệp trình chiếu", "Tệp trang web"], "a": 1, "why": "Theo bảng trang 11: Scratch có phần mở rộng .sb, .sb2, .sb3. Tệp ứng dụng là .exe, .com, .bat, .msi."}, {"n": 14, "dc": 6, "g": "g1", "q": "Phần mềm ứng dụng là gì?", "opts": ["Chương trình cho phép người dùng thực hiện một công việc cụ thể", "Thiết bị ngoại vi giúp đưa thông tin vào trong máy tính", "Chương trình bắt buộc phải chạy trước khi bật hệ điều hành", "Phần mềm hệ thống điều khiển mọi hoạt động của máy tính"], "a": 0, "why": "Phần mềm ứng dụng giúp người dùng làm một công việc cụ thể, thường xử lí một loại dữ liệu cụ thể như sơ đồ tư duy, văn bản hay ảnh (Ghi nhớ SGK trang 12)."}, {"n": 15, "dc": 6, "g": "g1", "q": "Điều nào dưới đây đúng về phần mềm ứng dụng?", "opts": ["Nó chỉ chạy được khi máy tính đang kết nối với mạng Internet mà thôi", "Nó luôn được cài sẵn trong thân máy và không thể nào gỡ bỏ được nữa", "Nó thay thế được hệ điều hành nên máy không cần hệ điều hành nữa đâu", "Nó được cài đặt trên hệ điều hành, máy phải có hệ điều hành mới dùng được"], "a": 3, "why": "Phần mềm ứng dụng chạy trên nền hệ điều hành, vì vậy máy tính phải có hệ điều hành trước thì mới dùng được phần mềm ứng dụng."}, {"n": 16, "dc": 7, "g": "g1", "q": "Tên tệp và thư mục cần được đặt như thế nào?", "opts": ["Dùng toàn kí hiệu đặc biệt để không ai mở được", "Đặt tên giống hệt nhau cho mọi tệp để dễ quản lí", "Dễ nhớ, nhìn tên biết được trong đó chứa những gì", "Càng ngắn càng tốt, ví dụ 1, 2, 3 cho nhanh gọn"], "a": 2, "why": "Ghi nhớ SGK trang 14: đặt tên tệp, thư mục sao cho dễ nhớ, biết trong đó chứa những gì, giúp công việc thuận lợi."}, {"n": 17, "dc": 7, "g": "g1", "q": "Cách đặt tên thư mục nào hợp lí nhất để chứa bài tập Tin học của em?", "opts": ["New folder (2)", "asdfghjkl", "111222333", "Bai tap Tin hoc 7"], "a": 3, "why": "Tên “Bai tap Tin hoc 7” dễ nhớ và nhìn vào là biết ngay trong thư mục chứa gì, đúng cách đặt tên sách hướng dẫn."}, {"n": 18, "dc": 8, "g": "g1", "q": "Tệp chương trình trong hệ điều hành Windows thường có phần mở rộng nào?", "opts": [".sb, .sb2, .sb3, .htm", ".doc, .docx, .ppt, .pptx", ".jpg, .png, .bmp, .html", ".exe, .com, .bat, .msi"], "a": 3, "why": "Tệp chương trình Windows thường có phần mở rộng .exe, .com, .bat, .msi — không chỉ riêng .exe (SGK trang 14)."}, {"n": 19, "dc": 8, "g": "g1", "q": "Tệp nào dưới đây nhiều khả năng là tệp chương trình nhất?", "opts": ["bai-trinh-chieu.pptx", "hinh-anh.png", "cai-dat.exe", "van-ban.docx"], "a": 2, "why": "Phần mở rộng .exe là dấu hiệu của tệp chương trình. .docx là văn bản, .png là hình ảnh, .pptx là bài trình chiếu."}, {"n": 20, "dc": 9, "g": "g1", "q": "Mật khẩu nào dưới đây là mật khẩu mạnh?", "opts": ["phuonganh", "Matkhau123", "Meo@2026#Nha", "12345678"], "a": 2, "why": "“Meo@2026#Nha” dài hơn tám kí tự, có chữ số, chữ in hoa, chữ thường và kí hiệu đặc biệt @, #. Các mật khẩu còn lại thiếu kí hiệu đặc biệt hoặc là từ thông thường."}, {"n": 21, "dc": 9, "g": "g1", "q": "Một mật khẩu mạnh cần có đặc điểm nào?", "opts": ["Dài ít nhất bốn kí tự, chỉ gồm các chữ số để cho dễ nhớ và dễ gõ vào", "Chỉ gồm chữ thường và chữ số, không nên dùng kí hiệu đặc biệt nào cả", "Là một từ thông thường quen thuộc để không bao giờ bị quên mất nữa", "Dài ít nhất tám kí tự, gồm chữ số, chữ hoa, chữ thường, kí hiệu đặc biệt"], "a": 3, "why": "Mật khẩu mạnh: dài ít nhất tám kí tự; bao gồm cả chữ số, chữ in hoa, chữ thường và các kí hiệu đặc biệt như @, #; không phải một từ thông thường."}, {"n": 22, "dc": 10, "g": "g2", "q": "Những kênh trao đổi thông tin thông dụng trên Internet gồm những gì?", "opts": ["Ổ cứng, thẻ nhớ, đĩa quang, USB,...", "Thư điện tử, diễn đàn, mạng xã hội,...", "Bàn phím, chuột, micro và webcam,...", "Máy in, máy quét, màn hình cảm ứng,..."], "a": 1, "why": "Ghi nhớ SGK trang 19: thư điện tử, diễn đàn, mạng xã hội,... là những kênh trao đổi thông tin thông dụng trên Internet."}, {"n": 23, "dc": 10, "g": "g2", "q": "Kênh nào dùng để gửi thư kèm tệp đính kèm tới một địa chỉ cụ thể?", "opts": ["Thư điện tử", "Diễn đàn", "Công cụ tìm kiếm", "Trang tin tức"], "a": 0, "why": "Thư điện tử gửi thư và tệp đính kèm tới đúng địa chỉ của người nhận, ví dụ em gửi bài tập cho cô giáo."}, {"n": 24, "dc": 11, "g": "g2", "q": "Ưu điểm của mạng xã hội là gì?", "opts": ["Giúp mọi thông tin đăng lên đều trở thành thông tin chính xác hết", "Thay thế hoàn toàn việc học ở trường và giao tiếp ngoài đời thật", "Kết nối bạn bè, tiếp nhận thông tin, học kiến thức, bày tỏ quan điểm", "Bảo vệ tuyệt đối người dùng khỏi mọi tin giả và bắt nạt trên mạng"], "a": 2, "why": "Tham gia mạng xã hội là tham gia cộng đồng trực tuyến: em kết nối bạn bè, tiếp nhận thông tin, học kiến thức, kĩ năng và bày tỏ quan điểm (SGK trang 19)."}, {"n": 25, "dc": 11, "g": "g2", "q": "Hạn chế của mạng xã hội là gì?", "opts": ["Có thể bị dùng để đăng tin giả, đe dọa, bắt nạt người khác", "Chỉ kết nối được những người sống trong cùng một con phố nhỏ", "Không cho phép người dùng bày tỏ quan điểm của mình chút nào", "Không tiếp nhận được thông tin hay kiến thức mới nào từ mạng"], "a": 0, "why": "Mặt trái của mạng xã hội: thông tin giả, đe dọa, bắt nạt — những việc này gây hậu quả cho người khác và cho chính mình."}, {"n": 26, "dc": 12, "g": "g2", "q": "Nghiện Internet là tình trạng như thế nào?", "opts": ["Sử dụng Internet mỗi ngày để học bài theo thời gian biểu sẵn", "Dành quá nhiều thời gian cho Internet và bị phụ thuộc vào nó", "Biết dùng thư điện tử và mạng xã hội để trao đổi thông tin", "Thích tìm kiếm thông tin trên Internet phục vụ cho bài học"], "a": 1, "why": "Nghiện Internet là khi em dành quá nhiều thời gian cho Internet và bị phụ thuộc vào nó, không tự dừng lại được (SGK trang 26)."}, {"n": 27, "dc": 12, "g": "g2", "q": "Nghiện Internet gây ra tác hại nào?", "opts": ["Giúp giao tiếp với gia đình, bạn bè trở nên gần gũi hơn trước", "Làm mắt sáng hơn và cơ thể khoẻ mạnh, dẻo dai hơn trước nhiều", "Giúp kết quả học tập tăng nhanh mà không cần phải cố gắng gì", "Ảnh hưởng xấu đến sức khoẻ, học tập và giao tiếp với mọi người"], "a": 3, "why": "Nghiện Internet ảnh hưởng xấu đến sức khoẻ thể chất, tinh thần, kết quả học tập và giao tiếp; em còn dễ bị dẫn tới trang thông tin xấu, nghiện trò chơi trực tuyến."}, {"n": 28, "dc": 12, "g": "g2", "q": "Việc nào dưới đây thuộc cách phòng tránh nghiện Internet?", "opts": ["Chơi trò chơi trực tuyến nhiều hơn để quen dần với mạng hơn", "Giới hạn thời gian dùng mạng và theo đuổi sở thích lành mạnh", "Giấu gia đình mọi chuyện xảy ra với mình trên mạng xã hội", "Dùng Internet mọi lúc rảnh, kể cả trong giờ học và giờ ngủ"], "a": 1, "why": "Bốn việc phòng tránh: CHIA SẺ với người thân, RỜI XA thiết bị, GIỚI HẠN thời gian dùng mạng, THEO ĐUỔI sở thích lành mạnh."}, {"n": 29, "dc": 13, "g": "g3", "q": "Microsoft Excel là phần mềm gì?", "opts": ["Phần mềm trình chiếu", "Phần mềm bảng tính", "Hệ điều hành máy tính", "Phần mềm xử lí ảnh"], "a": 1, "why": "Microsoft Excel là phần mềm bảng tính — đúng dòng trả lời sẵn trong đề cương."}, {"n": 30, "dc": 13, "g": "g3", "q": "Công việc nào phù hợp nhất để làm bằng Microsoft Excel?", "opts": ["Thiết kế bài trình chiếu để thuyết trình trước lớp", "Soạn một bài văn dài rồi chèn hình minh hoạ vào đó", "Lập bảng điểm và tính điểm trung bình cho cả lớp", "Vẽ và chỉnh sửa một bức tranh phong cảnh nhiều màu"], "a": 2, "why": "Excel mạnh về lưu thông tin dạng bảng và tính toán, nên lập bảng điểm, tính điểm trung bình là việc hợp nhất."}, {"n": 31, "dc": 14, "g": "g3", "q": "Chức năng cơ bản của phần mềm bảng tính là gì?", "opts": ["Duyệt các trang web và gửi, nhận thư điện tử trên mạng Internet", "Lưu, trình bày thông tin dạng bảng, tính toán và xây dựng biểu đồ", "Quay phim, cắt ghép video và lồng nhạc cho đoạn phim ngắn của em", "Quản lí, điều khiển hoạt động chung của toàn bộ máy tính hiện tại"], "a": 1, "why": "Bảng tính giúp lưu lại và trình bày thông tin dưới dạng bảng cô đọng, dễ so sánh, thực hiện các tính toán và xây dựng biểu đồ trực quan."}, {"n": 32, "dc": 14, "g": "g3", "q": "Khi dữ liệu gốc trong bảng tính thay đổi thì điều gì xảy ra?", "opts": ["Kết quả cũ vẫn giữ nguyên cho đến khi khởi động lại máy tính", "Em phải xoá cả bảng và nhập lại toàn bộ dữ liệu từ đầu nữa", "Các kết quả tính toán liên quan được tự động cập nhật theo", "Phần mềm sẽ tự đóng lại để tránh cho ra kết quả bị sai lệch"], "a": 2, "why": "Đây là ưu điểm lớn của bảng tính: dữ liệu gốc thay đổi thì kết quả tính toán liên quan tự động cập nhật theo."}, {"n": 33, "dc": 15, "g": "g3", "q": "Trên giao diện phần mềm bảng tính (Hình 6.1), hộp địa chỉ cho biết điều gì?", "opts": ["Tổng số trang tính có trong tệp hiện tại", "Công thức tính toán của toàn bộ bảng tính", "Tên của tệp bảng tính đang được mở ra", "Địa chỉ của ô hiện thời đang được chọn"], "a": 3, "why": "Hộp địa chỉ hiển thị địa chỉ của ô hiện thời. Nội dung hay công thức của ô đó hiện ở vùng nhập dữ liệu bên cạnh."}, {"n": 34, "dc": 15, "g": "g3", "q": "Hàng ghi tên cột và cột ghi tên hàng lần lượt chứa những gì?", "opts": ["Các số 1, 2, 3,... và các chữ cái A, B, C,...", "Tên các trang tính và địa chỉ của ô hiện thời", "Các chữ cái A, B, C,... và các số 1, 2, 3,...", "Các lệnh định dạng và các lệnh tính toán của bảng"], "a": 2, "why": "Tên cột là chữ cái A, B, C,... nằm ở hàng phía trên; tên hàng là số 1, 2, 3,... nằm ở cột bên trái. Đừng nhớ ngược nhé!"}, {"n": 35, "dc": 15, "g": "g3", "q": "Sheet1, Sheet2 trên giao diện bảng tính là gì?", "opts": ["Các trang tính của tệp bảng tính", "Các ô hiện thời đang được chọn sẵn", "Các cột đầu tiên của vùng nhập dữ liệu", "Các hộp địa chỉ nằm phía trên bảng tính"], "a": 0, "why": "Mỗi tệp bảng tính gồm nhiều trang tính, mặc định có tên Sheet1, Sheet2,... ở phía dưới khu vực hiển thị dữ liệu."}, {"n": 36, "dc": 16, "g": "g3", "q": "Ô trong bảng tính là gì?", "opts": ["Phần giao nhau của một hàng và một cột", "Một hàng ngang chạy dài suốt trang tính", "Khoảng trống phía trên vùng nhập dữ liệu", "Vùng gồm nhiều cột nằm cạnh nhau trong bảng"], "a": 0, "why": "Ô là giao của hàng và cột, là nơi em nhập dữ liệu trong bảng tính (SGK trang 30, 31)."}, {"n": 37, "dc": 16, "g": "g3", "q": "Địa chỉ ô B3 cho biết điều gì?", "opts": ["Trang tính thứ ba của cột B trong tệp", "Vùng gồm cột B và ba hàng đầu tiên", "Ô nằm ở cột B, hàng 3", "Ô nằm ở hàng B, cột 3"], "a": 2, "why": "Địa chỉ ô là cặp tên cột + tên hàng: B3 nghĩa là cột B, hàng 3. Tên cột luôn đứng trước tên hàng."}, {"n": 38, "dc": 16, "g": "g3", "q": "Địa chỉ vùng B4:E11 được hiểu như thế nào?", "opts": ["Cột B hàng 4 chia cho cột E hàng 11 trong một công thức tính", "Vùng từ ô góc dưới bên phải B4 đến ô góc trên bên trái E11", "Vùng từ ô góc trên bên trái B4 đến ô góc dưới bên phải E11", "Hai ô riêng lẻ là ô B4 và ô E11 nằm ở hai trang tính khác"], "a": 2, "why": "Địa chỉ vùng gồm địa chỉ ô góc trên bên trái, dấu hai chấm, rồi đến địa chỉ ô góc dưới bên phải: B4:E11."}, {"n": 39, "dc": 17, "g": "g3", "q": "Nhóm lệnh nào dưới đây dùng để định dạng dữ liệu trong ô?", "opts": ["Phông chữ, cỡ chữ, màu chữ, màu nền ô, căn lề", "Lưu tệp, mở tệp, in trang tính ra giấy trắng", "Chèn trang tính mới và đổi tên trang tính cũ đi", "Cộng, trừ, nhân, chia và luỹ thừa các số liệu"], "a": 0, "why": "Lệnh định dạng (Hình 6.6, SGK trang 32): phông chữ, cỡ chữ, kiểu chữ đậm/nghiêng/gạch chân, màu chữ, màu nền ô và căn lề."}, {"n": 40, "dc": 17, "g": "g3", "q": "Lệnh nào giúp chữ nằm chính giữa ô theo chiều ngang?", "opts": ["Căn dọc dưới", "Căn ngang giữa", "Căn dọc trên", "Căn ngang trái"], "a": 1, "why": "Căn ngang có trái, giữa, phải; căn dọc có trên, giữa, dưới. Muốn chữ giữa ô theo chiều ngang, em chọn căn ngang giữa."}, {"n": 41, "dc": 18, "g": "g3", "q": "Theo Bảng 7.1 (SGK trang 35), kí hiệu nào sau đây không nằm trong bảng kí hiệu phép toán?", "opts": ["%", "^", "+", "*"], "a": 0, "why": "Bảng 7.1 chỉ có năm kí hiệu: + cộng, - trừ, * nhân, / chia, ^ luỹ thừa. Dấu % không có trong bảng này."}, {"n": 42, "dc": 18, "g": "g3", "q": "Công thức nào tính đúng biểu thức 5 × 3 + 2² trong bảng tính?", "opts": ["=5*3+2^2", "=5*3+2/2", "=5x3+2^2", "=(5*3+2)^2"], "a": 0, "why": "Trong bảng tính, nhân viết là * và luỹ thừa viết là ^. Thứ tự thực hiện phép toán giống như biểu thức toán học."}, {"n": 43, "dc": 19, "g": "g3", "q": "Các kiểu dữ liệu cơ bản thường dùng trong Microsoft Excel gồm những gì?", "opts": ["Số, biểu đồ và trang tính mới", "Ngày tháng, biểu đồ và hàm tính", "Văn bản, hình ảnh và âm thanh", "Văn bản, số và ngày tháng"], "a": 3, "why": "Ba kiểu dữ liệu cơ bản: văn bản, số, ngày tháng. Phần mềm tự nhận biết kiểu dữ liệu và hiển thị theo mặc định (SGK trang 35)."}, {"n": 44, "dc": 19, "g": "g3", "q": "Theo mặc định, dữ liệu văn bản và dữ liệu số trong ô được căn như thế nào?", "opts": ["Văn bản căn phải, số căn trái", "Văn bản căn trái, số căn phải", "Cả hai đều căn chính giữa ô tính", "Văn bản căn giữa, số căn trái ô"], "a": 1, "why": "Văn bản căn trái, số và ngày tháng căn phải. Nhớ thêm: công thức luôn bắt đầu bằng dấu =."}, {"n": 45, "dc": 20, "g": "g3", "q": "Cú pháp nhập hàm đúng là gì?", "opts": ["=<tên hàm>(<các tham số>)", "<tên hàm>(<các tham số>)=", "=(<các tham số>)<tên hàm>", "<tên hàm>=(<các tham số>)"], "a": 0, "why": "Cú pháp hàm: =<tên hàm>(<các tham số>) — dấu = ở đầu, rồi tên hàm, các tham số nằm trong cặp dấu ngoặc đơn."}, {"n": 46, "dc": 20, "g": "g3", "q": "Tham số của hàm có thể là những gì?", "opts": ["Là màu chữ và phông chữ của ô chứa hàm đó", "Số, địa chỉ ô hoặc địa chỉ vùng dữ liệu", "Chỉ là các con số cụ thể được gõ trực tiếp", "Chỉ là tên của trang tính đang được mở ra"], "a": 1, "why": "Tham số có thể là số, địa chỉ ô hay địa chỉ vùng, cách nhau bởi dấu phẩy hoặc dấu chấm phẩy. Em có thể dùng chuột để chọn ô, vùng cho nhanh và chính xác."}, {"n": 47, "dc": 20, "g": "g3", "q": "Phát biểu nào dưới đây đúng khi nhập hàm?", "opts": ["Tên hàm viết chữ hoa hay chữ thường đều được", "Không cần dấu = ở đầu nếu hàm đã viết đúng", "Các tham số ngăn cách nhau bằng dấu cách trống", "Tên hàm bắt buộc phải viết toàn chữ in hoa"], "a": 0, "why": "Tên hàm hoa hay thường đều được, nhưng phải nhập chính xác tên hàm và tham số, bắt đầu bằng dấu =, tham số cách nhau dấu phẩy hoặc chấm phẩy."}, {"n": 48, "dc": 21, "g": "g3", "q": "Hàm AVERAGE dùng để làm gì?", "opts": ["Tính tổng của các số trong vùng", "Đếm số ô có chứa dữ liệu số liệu", "Tính trung bình cộng của các số", "Tìm số lớn nhất trong vùng dữ liệu"], "a": 2, "why": "Năm hàm đơn giản: SUM tổng, AVERAGE trung bình cộng, MIN nhỏ nhất, MAX lớn nhất, COUNT đếm (SGK trang 42)."}, {"n": 49, "dc": 21, "g": "g3", "q": "Để tìm điểm cao nhất trong vùng C6:I6, em nhập công thức nào?", "opts": ["=SUM(C6:I6)", "=MAX(C6:I6)", "=COUNT(C6:I6)", "=MIN(C6:I6)"], "a": 1, "why": "MAX tìm giá trị lớn nhất — đây cũng là ví dụ trong sách: =MAX(C6:I6). MIN là nhỏ nhất, SUM là tổng, COUNT là đếm."}, {"n": 50, "dc": 21, "g": "g3", "q": "Công thức =COUNT(D4:D8) cho kết quả là gì?", "opts": ["Tổng của các số nằm trong vùng D4:D8 đó", "Số nhỏ nhất trong các số ở vùng D4:D8", "Trung bình cộng của các số ở vùng D4:D8", "Số lượng ô chứa số trong vùng D4:D8"], "a": 3, "why": "COUNT đếm số lượng ô chứa số, ví dụ trong sách là =COUNT(D4:D8) và =COUNT(C8:I8)."}]};
+var app = document.getElementById("app");
+var LETTERS = ["A","B","C","D"];
+var session = null;
+
+function el(tag, cls, text){
+  var n = document.createElement(tag);
+  if (cls) n.className = cls;
+  if (text != null) n.textContent = text;
+  return n;
+}
+function groupOf(id){ return DATA.groups.filter(function(g){return g.id===id;})[0]; }
+function qsOf(id){ return DATA.questions.filter(function(q){return q.g===id;}); }
+function scrollTop(){ window.scrollTo(0,0); }
+
+/* ---------- Màn hình đầu ---------- */
+function showHome(){
+  session = null;
+  app.innerHTML = "";
+  app.appendChild(el("span","eyebrow","Ôn tập cuối kỳ I · Năm học 2026 – 2027"));
+  app.appendChild(el("h1",null,"50 câu trắc nghiệm Tin học 7"));
+  app.appendChild(el("p","lede","Bài luyện bám đúng 21 câu trong đề cương: mỗi câu đề cương có 2–3 câu luyện, đáp án theo SGK Tin học 7 Kết nối tri thức. Em bấm chọn một phương án, trang sẽ hiện ngay đúng hay sai kèm giải thích để em nhớ luôn."));
+
+  var stats = el("div","stats");
+  [["50","câu luyện tập"],["21","câu đề cương"],["3","phần nội dung"]].forEach(function(s){
+    var d = el("div","stat"); d.appendChild(el("b",null,s[0])); d.appendChild(el("span",null,s[1]));
+    stats.appendChild(d);
+  });
+  app.appendChild(stats);
+
+  var main = el("button","primary");
+  var t = el("span"); t.appendChild(el("b",null,"Làm cả bộ 50 câu"));
+  t.appendChild(el("small",null,"Đi hết 21 câu đề cương theo thứ tự, cuối lượt có điểm từng phần"));
+  main.appendChild(t); main.appendChild(el("span","go","›"));
+  main.onclick = function(){ start(DATA.questions.slice(), "Cả bộ 50 câu", true); };
+  app.appendChild(main);
+
+  app.appendChild(el("p","pick","Hoặc ôn riêng từng phần"));
+  var groups = el("div","groups");
+  DATA.groups.forEach(function(g,i){
+    var qs = qsOf(g.id);
+    var b = el("button","gcard");
+    b.appendChild(el("span","gnum",String(i+1)));
+    var body = el("span");
+    body.appendChild(el("h2",null,g.name));
+    body.appendChild(el("p",null,g.desc));
+    body.appendChild(el("div","meta","Đề cương câu "+g.range[0]+"–"+g.range[1]+" · "+qs.length+" câu luyện"));
+    b.appendChild(body);
+    b.onclick = function(){ start(qs.slice(), g.name, false); };
+    groups.appendChild(b);
+  });
+  app.appendChild(groups);
+
+  var how = el("section","howto");
+  how.appendChild(el("h2",null,"Cách luyện cho nhớ"));
+  var ol = el("ol");
+  ["Đọc kỹ câu hỏi rồi bấm vào một phương án A, B, C hoặc D.",
+   "Đáp án đúng được tô xanh kèm giải thích ngắn — câu nào sai, em đọc giải thích trước khi qua câu mới.",
+   "Mỗi câu đều ghi rõ thuộc câu đề cương số mấy, để em mở SGK xem lại đúng chỗ.",
+   "Cuối lượt, bấm “Làm lại các câu sai” và luyện đến khi đúng hết thì thôi."].forEach(function(s){
+    ol.appendChild(el("li",null,s));
+  });
+  how.appendChild(ol);
+  app.appendChild(how);
+  scrollTop();
+}
+
+/* ---------- Làm bài ---------- */
+function start(questions, title, isFull){
+  session = { qs:questions, title:title, isFull:isFull, i:0, answers:[], picked:null };
+  showQuestion();
+}
+
+function showQuestion(){
+  var s = session, q = s.qs[s.i];
+  s.picked = null;
+  app.innerHTML = "";
+
+  var done = s.answers.length;
+  var right = s.answers.filter(function(a){return a.ok;}).length;
+
+  var top = el("div","topbar");
+  var quit = el("button","quit","← Thoát");
+  quit.onclick = showHome;
+  top.appendChild(quit);
+  var count = el("div","qcount");
+  count.appendChild(document.createTextNode("Câu "+(s.i+1)));
+  count.appendChild(el("span",null," / "+s.qs.length));
+  top.appendChild(count);
+  var score = el("div","score");
+  var cOk = el("span","chip ok","Đúng "+right);
+  var cBad = el("span","chip bad","Sai "+(done-right));
+  score.appendChild(cOk); score.appendChild(cBad);
+  top.appendChild(score);
+  app.appendChild(top);
+
+  var bar = el("div","bar"), fill = el("i");
+  fill.style.width = (done/s.qs.length*100)+"%";
+  bar.appendChild(fill); app.appendChild(bar);
+
+  var card = el("section","qcard");
+  var badges = el("div","badges");
+  badges.appendChild(el("span","badge","Đề cương câu "+q.dc));
+  badges.appendChild(el("span","badge g",groupOf(q.g).name));
+  card.appendChild(badges);
+  card.appendChild(el("p","qtext",q.q));
+
+  var opts = el("div","opts"), buttons = [];
+  q.opts.forEach(function(text,idx){
+    var b = el("button","opt");
+    b.appendChild(el("span","letter",LETTERS[idx]));
+    b.appendChild(el("span",null,text));
+    b.onclick = function(){ pick(idx); };
+    buttons.push(b); opts.appendChild(b);
+  });
+  card.appendChild(opts);
+  app.appendChild(card);
+  scrollTop();
+
+  function pick(idx){
+    if (s.picked !== null) return;
+    s.picked = idx;
+    var ok = idx === q.a;
+    s.answers.push({ q:q, picked:idx, ok:ok });
+
+    buttons.forEach(function(b,j){
+      b.disabled = true;
+      if (j === q.a){ b.classList.add("right"); b.appendChild(el("span","mark","✓")); }
+      else if (j === idx){ b.classList.add("wrong"); b.appendChild(el("span","mark","✗")); }
+      else b.classList.add("dim");
+    });
+
+    var d = s.answers.length, r = s.answers.filter(function(a){return a.ok;}).length;
+    cOk.textContent = "Đúng "+r; cBad.textContent = "Sai "+(d-r);
+    fill.style.width = (d/s.qs.length*100)+"%";
+
+    var fb = el("div","feedback "+(ok?"ok":"bad"));
+    fb.appendChild(el("b","head", ok ? "Đúng rồi!" :
+      "Chưa đúng — đáp án đúng là "+LETTERS[q.a]+". "+q.opts[q.a]));
+    fb.appendChild(el("p",null,q.why));
+    card.appendChild(fb);
+
+    var last = s.i === s.qs.length-1;
+    var row = el("div","nextrow");
+    var next = el("button","next", last ? "Xem kết quả" : "Câu tiếp theo ›");
+    next.onclick = function(){ last ? showResult() : (s.i++, showQuestion()); };
+    row.appendChild(next); card.appendChild(row);
+    next.focus({preventScroll:true});
+    fb.scrollIntoView({block:"nearest", behavior:"smooth"});
+  }
+
+  document.onkeydown = function(e){
+    var k = e.key.toUpperCase(), idx = LETTERS.indexOf(k);
+    if (idx > -1 && s.picked === null) pick(idx);
+    else if (e.key === "Enter" && s.picked !== null && document.activeElement.tagName !== "BUTTON"){
+      var n = card.querySelector(".next"); if (n) n.click();
+    }
+  };
+}
+
+/* ---------- Kết quả ---------- */
+function showResult(){
+  document.onkeydown = null;
+  var s = session, total = s.answers.length;
+  var right = s.answers.filter(function(a){return a.ok;}).length;
+  var wrong = s.answers.filter(function(a){return !a.ok;});
+  var pct = Math.round(right/total*100);
+  app.innerHTML = "";
+
+  var box = el("section","result");
+  box.appendChild(el("span","eyebrow",s.title));
+  var big = el("div","big");
+  big.style.marginTop = "16px";
+  big.appendChild(document.createTextNode(String(right)));
+  big.appendChild(el("small",null," / "+total+" câu đúng"));
+  box.appendChild(big);
+  var verdict = pct===100 ? "Đúng hết rồi — em đã nhớ chắc phần này!" :
+    pct>=85 ? "Rất tốt! Chỉ còn vài câu cần xem lại thôi." :
+    pct>=65 ? "Khá rồi, luyện lại các câu sai là em sẽ chắc hơn." :
+    "Chưa sao cả — đọc lại giải thích rồi làm lại các câu sai nhé.";
+  box.appendChild(el("p","verdict",verdict));
+  box.appendChild(el("p","sub","Em đúng "+pct+"% · sai "+wrong.length+" câu"));
+
+  var present = DATA.groups.filter(function(g){
+    return s.answers.some(function(a){return a.q.g===g.id;});
+  });
+  if (present.length > 1){
+    var bg = el("div","bygroup");
+    present.forEach(function(g){
+      var mine = s.answers.filter(function(a){return a.q.g===g.id;});
+      var r = mine.filter(function(a){return a.ok;}).length;
+      var row = el("div","grow");
+      var lab = el("div","lab");
+      lab.appendChild(el("div",null,g.name));
+      lab.appendChild(el("span",null,r+"/"+mine.length));
+      row.appendChild(lab);
+      var bar = el("div","bar"), fill = el("i");
+      fill.style.width = (r/mine.length*100)+"%";
+      bar.appendChild(fill); row.appendChild(bar);
+      bg.appendChild(row);
+    });
+    box.appendChild(bg);
+  }
+
+  var actions = el("div","actions");
+  if (wrong.length){
+    var retry = el("button","act main","Làm lại "+wrong.length+" câu sai");
+    retry.onclick = function(){
+      start(wrong.map(function(a){return a.q;}), "Luyện lại các câu sai", false);
+    };
+    actions.appendChild(retry);
+  }
+  var again = el("button","act"+(wrong.length?"":" main"),"Làm lại từ đầu");
+  again.onclick = function(){ start(s.qs.slice(), s.title, s.isFull); };
+  actions.appendChild(again);
+  var home = el("button","act","Chọn phần khác");
+  home.onclick = showHome;
+  actions.appendChild(home);
+  box.appendChild(actions);
+  app.appendChild(box);
+
+  if (wrong.length){
+    var list = el("section","wronglist");
+    list.appendChild(el("h2",null,"Các câu em làm sai — đọc lại một lượt nhé"));
+    wrong.forEach(function(a){
+      var item = el("article","witem");
+      var badges = el("div","badges");
+      badges.appendChild(el("span","badge","Đề cương câu "+a.q.dc));
+      badges.appendChild(el("span","badge g",groupOf(a.q.g).name));
+      item.appendChild(badges);
+      item.appendChild(el("p","qt",a.q.q));
+      var p1 = el("p","ans");
+      p1.appendChild(el("span","x","Em chọn "+LETTERS[a.picked]+": "));
+      p1.appendChild(document.createTextNode(a.q.opts[a.picked]));
+      item.appendChild(p1);
+      var p2 = el("p","ans");
+      p2.appendChild(el("span","v","Đáp án đúng "+LETTERS[a.q.a]+": "));
+      p2.appendChild(document.createTextNode(a.q.opts[a.q.a]));
+      item.appendChild(p2);
+      item.appendChild(el("p","why",a.q.why));
+      list.appendChild(item);
+    });
+    app.appendChild(list);
+  }
+  scrollTop();
+}
+
+showHome();
+</script>
+</body>
+</html>
